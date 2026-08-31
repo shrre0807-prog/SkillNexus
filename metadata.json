@@ -1,0 +1,6 @@
+{
+  "name": "SkillNexus",
+  "description": "AI-Powered Academia–Industry Collaboration Platform. Bridge Your Skills to Your Career through intelligent skill mapping, personalized roadmaps, and explainable opportunity matching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
