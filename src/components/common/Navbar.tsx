@@ -17,7 +17,9 @@ import {
   Building2,
   LogOut,
   User,
-  ShieldCheck
+  ShieldCheck,
+  LogIn,
+  Key
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
