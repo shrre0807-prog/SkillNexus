@@ -43,6 +43,10 @@ interface AppContextType {
   setActiveTargetRoleId: (roleId: string) => void;
   careerRoadmap: CareerRoadmap;
   toggleRoadmapStep: (stepId: string) => void;
+  isAuthenticated: boolean;
+  setIsAuthenticated: (auth: boolean) => void;
+  loginUser: (profileData?: Partial<StudentProfile>, role?: UserRole) => void;
+  logoutUser: () => void;
   isAuthModalOpen: boolean;
   setIsAuthModalOpen: (open: boolean) => void;
   authModalTab: 'login' | 'register' | 'forgot';
@@ -66,6 +70,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [savedOpportunityIds, setSavedOpportunityIds] = useState<string[]>(['opp-1', 'opp-3']);
   const [activeTargetRoleId, setActiveTargetRoleId] = useState<string>('data-analyst');
   const [assessmentResult, setAssessmentResult] = useState<AssessmentResult | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'register' | 'forgot'>('login');
   const [isAiChatOpen, setIsAiChatOpen] = useState<boolean>(false);
@@ -422,8 +427,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Hackathon demo shortcut to walk judges through the primary flow
   const triggerHackathonDemo = () => {
+    setIsAuthenticated(true);
     setCurrentView('assessment');
     setIsAiChatOpen(false);
+  };
+
+  const loginUser = (profileData?: Partial<StudentProfile>, role?: UserRole) => {
+    setIsAuthenticated(true);
+    if (role) setUserRole(role);
+    if (profileData) {
+      updateStudentProfile(profileData);
+    }
+  };
+
+  const logoutUser = () => {
+    setIsAuthenticated(false);
+    setCurrentView('landing');
   };
 
   return (
@@ -453,6 +472,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveTargetRoleId,
         careerRoadmap,
         toggleRoadmapStep,
+        isAuthenticated,
+        setIsAuthenticated,
+        loginUser,
+        logoutUser,
         isAuthModalOpen,
         setIsAuthModalOpen,
         authModalTab,

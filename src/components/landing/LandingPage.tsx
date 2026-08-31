@@ -19,7 +19,9 @@ import {
   Users,
   Target,
   ChevronRight,
-  Zap
+  Zap,
+  LogIn,
+  UserPlus
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
@@ -74,6 +76,18 @@ export const LandingPage: React.FC = () => {
                 >
                   <Briefcase className="w-4 h-4 text-indigo-600" />
                   <span>Explore Opportunities</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setAuthModalTab('login');
+                    setIsAuthModalOpen(true);
+                  }}
+                  className="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm border border-slate-200 transition-all flex items-center gap-2"
+                  title="Sign In with your User ID and Password"
+                >
+                  <LogIn className="w-4 h-4 text-indigo-600" />
+                  <span>Sign In</span>
                 </button>
               </div>
 
